@@ -116,7 +116,7 @@ resource "aws_cloudwatch_log_group" "api" {
 resource "aws_lambda_function" "api" {
   function_name    = "${local.name}-api"
   role             = aws_iam_role.lambda.arn
-  runtime          = "nodejs22.x"
+  runtime          = "nodejs24.x"
   handler          = "api.handler"
   architectures    = ["arm64"]
   filename         = data.archive_file.lambda.output_path
@@ -180,7 +180,7 @@ resource "aws_cloudwatch_log_group" "dispatch" {
 resource "aws_lambda_function" "dispatch" {
   function_name    = "${local.name}-dispatch"
   role             = aws_iam_role.lambda.arn
-  runtime          = "nodejs22.x"
+  runtime          = "nodejs24.x"
   handler          = "dispatch.handler"
   architectures    = ["arm64"]
   filename         = data.archive_file.lambda.output_path
